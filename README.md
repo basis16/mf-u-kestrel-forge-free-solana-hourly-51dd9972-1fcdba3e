@@ -51,6 +51,25 @@ acceptably in both directions rather than maximise the dev score; the known
 trade-off is that a sharp front-loaded rally will be under-owned for the
 first review cycle.
 
+### Guardrails vs dev window
+
+| Guardrail / check | Requirement | Dev-window result |
+| --- | --- | --- |
+| Minimum trades | 8 trades | 12 trades |
+| Max drawdown | 25% | 1.81% |
+| Net PnL | (no floor stated) | -7.02 USDC on 10,000 USDC capital |
+| Regrade determinism | identical action log | byte-identical on regrade |
+
+**Forward-window risk:** the scored 72-hour forward window has no data
+available at entry close, so the dev-window numbers above are not a
+guarantee of forward performance — they only show the guardrails were met
+with headroom in one (downtrend) regime. In particular, a sharp rally in
+the opening hours of the forward window can leave the bot under-owned
+until its first 12-hour review cycle raises exposure, and round-trip costs
+mean any regime where the trend signal flips repeatedly will bleed fees;
+the low-churn settings are chosen to bound that cost rather than to chase
+every move.
+
 ## Run it
 
 ```sh
